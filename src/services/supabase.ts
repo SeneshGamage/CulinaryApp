@@ -1,3 +1,6 @@
+// Must stay the first import: it provides the URL APIs that supabase-js needs in React Native.
+// It looks unused, so editors and AI tools tend to "clean it up". Don't remove it.
+import 'react-native-url-polyfill/auto';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 
