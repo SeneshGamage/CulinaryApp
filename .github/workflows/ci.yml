@@ -25,10 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Ensure no sensitive .env files are committed
+      - name: Ensure no real .env files are committed
         run: |
-          if git ls-files --error-unmatch .env* >/dev/null 2>&1; then
-            echo "::error::.env is tracked by git. Remove them and rotate any keys inside."
+          # Fails on .env, .env.local, .env.production, etc. (in any folder).
+          # Committed templates (.env.example, .env.sample, .env.template) are allowed.
+          tracked=$(git ls-files | grep -E '(^|/)\.env(\..+)?$' | grep -vE '(^|/)\.env\.(example|sample|template)$' || true)
+          if [ -n "$tracked" ]; then
+            echo "::error::Real env file(s) are tracked by git. Run 'git rm --cached <file>' and rotate any keys inside."
+            echo "$tracked"
             exit 1
           fi
 
@@ -55,10 +59,3 @@ jobs:
       - name: Expo Doctor (informational only)
         run: npx expo-doctor
         continue-on-error: true
-
-      - name: Publish OTA update to the production channel
-        env:
-          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
-          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
-          COMMIT_MSG: ${{ github.event.head_commit.message || 'manual run' }}
-        run: eas update --branch production --message "$COMMIT_MSG" --non-interactive
