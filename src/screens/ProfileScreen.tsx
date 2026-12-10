@@ -11,12 +11,12 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
-import PrimaryButton from '../components/PrimaryButton.js';
-import { colors, spacing, radius } from '../theme/colors.js';
-import { useAppStore } from '../store/useAppStore.js';
-import { useIsOnline } from '../hooks/useIsOnline.js';
-import { signOut } from '../services/auth.js';
-import { syncPreferences } from '../services/preferencesSync.js';
+import PrimaryButton from '../components/PrimaryButton';
+import { colors, spacing, radius } from '../theme/colors';
+import { useAppStore } from '../store/useAppStore';
+import { useIsOnline } from '../hooks/useIsOnline';
+import { signOut } from '../services/auth';
+import { syncPreferences } from '../services/preferencesSync';
 import {
   DEFAULT_PREFERENCES,
   DIETARY_OPTIONS,
