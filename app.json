@@ -27,6 +27,6 @@
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
-    "plugins": ["expo-sqlite", "expo-secure-store"]
+    "plugins": ["expo-sqlite", "expo-secure-store", "expo-notifications"]
   }
 }

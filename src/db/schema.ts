@@ -41,4 +41,13 @@ CREATE TABLE IF NOT EXISTS app_meta (
   key TEXT PRIMARY KEY NOT NULL,
   value TEXT
 );
+
+CREATE TABLE IF NOT EXISTS user_preferences (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  display_name TEXT NOT NULL DEFAULT '',
+  skill_level TEXT NOT NULL DEFAULT 'Beginner',
+  dietary TEXT NOT NULL DEFAULT '[]',
+  cook_reminders INTEGER NOT NULL DEFAULT 1,
+  dirty INTEGER NOT NULL DEFAULT 0
+);
 `;
