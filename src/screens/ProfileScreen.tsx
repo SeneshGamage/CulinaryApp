@@ -25,7 +25,7 @@ import {
   clearPreferences,
   getPreferences,
   savePreferences,
-} from '../db/preferencesRepository.js';
+} from '../db/preferencesRepository';
 
 function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
   return (
